@@ -31,7 +31,6 @@ export const SlidePlayer: React.FC<SlidePlayerProps> = ({
   // Handle auto-play
   useEffect(() => {
     if (!isPlaying) return;
-    console.log(slides[currentSlideIndex]?.duration, "slideDuration");
     const slideDuration = slides[currentSlideIndex]?.duration ?? 4000;
     if (!slideDuration) return;
 

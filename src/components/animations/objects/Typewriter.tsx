@@ -18,8 +18,6 @@ export const Typewriter: React.FC<TypewriterProps> = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [started, setStarted] = useState(false);
 
-  console.log(children, "childrenchildren");
-
   useEffect(() => {
     const startTimer = setTimeout(() => {
       setStarted(true);

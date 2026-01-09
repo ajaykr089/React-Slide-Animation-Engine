@@ -17,7 +17,6 @@ export const Swing: React.FC<SwingProps> = ({
   angle = 15,
   style = {},
 }) => {
-  console.log(children, "swing");
   return (
     <motion.div
       initial={{
