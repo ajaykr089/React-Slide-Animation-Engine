@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { AnimationConfig } from '@/types';
-import { easingToMotion } from '@/utils/easing';
+import { motion } from "framer-motion";
+import { AnimationConfig } from "@/types";
+import { easingToMotion } from "@/utils/easing";
 
 interface ZoomInProps {
   children: React.ReactNode;
@@ -30,13 +30,12 @@ export const ZoomIn: React.FC<ZoomInProps> = ({
         delay: config.delay / 1000,
         ease: easingToMotion(config.easing),
         repeat: config.repeat || 0,
-        repeatType: config.direction === 'alternate' ? 'reverse' : 'loop',
+        repeatType: config.direction === "alternate" ? "mirror" : "loop",
       }}
       style={{
         ...style,
-        transformOrigin: 'center center',
-      }}
-    >
+        transformOrigin: "center center",
+      }}>
       {children}
     </motion.div>
   );

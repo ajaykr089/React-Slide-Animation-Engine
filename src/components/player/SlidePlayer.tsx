@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { Slide } from '@/types';
-import { AnimatedSlide } from '@/components/core/AnimatedSlide';
-import { PlayerControls } from './PlayerControls';
+import { useState, useEffect } from "react";
+import { Slide } from "@/types";
+import { AnimatedSlide } from "@/components/core/AnimatedSlide";
+import { PlayerControls } from "./PlayerControls";
 
 interface SlidePlayerProps {
   slides: Slide[];
   autoPlay?: boolean;
-  autoPlayDelay?: number; // delay between slides in ms
+  // autoPlayDelay?: number; // delay between slides in ms
   showControls?: boolean;
   onSlideChange?: (slideIndex: number) => void;
   onComplete?: () => void;
@@ -18,47 +18,50 @@ interface SlidePlayerProps {
 export const SlidePlayer: React.FC<SlidePlayerProps> = ({
   slides,
   autoPlay = false,
-  autoPlayDelay = 3000,
+  // autoPlayDelay = 3000,
   showControls = true,
   onSlideChange,
   onComplete,
-  className = '',
+  className = "",
 }) => {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(autoPlay);
-  const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
+  const [direction, setDirection] = useState<"forward" | "backward">("forward");
 
   // Handle auto-play
   useEffect(() => {
-    if (!isPlaying || !autoPlay) return;
+    if (!isPlaying) return;
+    console.log(slides[currentSlideIndex]?.duration, "slideDuration");
+    const slideDuration = slides[currentSlideIndex]?.duration ?? 4000;
+    if (!slideDuration) return;
 
     const timer = setTimeout(() => {
       nextSlide();
-    }, autoPlayDelay);
+    }, slideDuration);
 
     return () => clearTimeout(timer);
-  }, [currentSlideIndex, isPlaying, autoPlay, autoPlayDelay]);
+  }, [currentSlideIndex, isPlaying, slides]);
 
   // Handle keyboard navigation
   useEffect(() => {
     const handleKeyPress = (event: KeyboardEvent) => {
       switch (event.key) {
-        case 'ArrowLeft':
-        case 'ArrowUp':
+        case "ArrowLeft":
+        case "ArrowUp":
           event.preventDefault();
           previousSlide();
           break;
-        case 'ArrowRight':
-        case 'ArrowDown':
-        case ' ': // Spacebar
+        case "ArrowRight":
+        case "ArrowDown":
+        case " ": // Spacebar
           event.preventDefault();
           nextSlide();
           break;
-        case 'Home':
+        case "Home":
           event.preventDefault();
           goToSlide(0);
           break;
-        case 'End':
+        case "End":
           event.preventDefault();
           goToSlide(slides.length - 1);
           break;
@@ -66,8 +69,8 @@ export const SlidePlayer: React.FC<SlidePlayerProps> = ({
     };
 
     if (showControls) {
-      window.addEventListener('keydown', handleKeyPress);
-      return () => window.removeEventListener('keydown', handleKeyPress);
+      window.addEventListener("keydown", handleKeyPress);
+      return () => window.removeEventListener("keydown", handleKeyPress);
     }
   }, [currentSlideIndex, slides.length, showControls]);
 
@@ -93,7 +96,10 @@ export const SlidePlayer: React.FC<SlidePlayerProps> = ({
       // Minimum swipe distance
       const minSwipeDistance = 50;
 
-      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > minSwipeDistance) {
+      if (
+        Math.abs(diffX) > Math.abs(diffY) &&
+        Math.abs(diffX) > minSwipeDistance
+      ) {
         if (diffX > 0) {
           // Swipe left - next slide
           nextSlide();
@@ -105,19 +111,19 @@ export const SlidePlayer: React.FC<SlidePlayerProps> = ({
     };
 
     if (showControls) {
-      window.addEventListener('touchstart', handleTouchStart);
-      window.addEventListener('touchend', handleTouchEnd);
+      window.addEventListener("touchstart", handleTouchStart);
+      window.addEventListener("touchend", handleTouchEnd);
 
       return () => {
-        window.removeEventListener('touchstart', handleTouchStart);
-        window.removeEventListener('touchend', handleTouchEnd);
+        window.removeEventListener("touchstart", handleTouchStart);
+        window.removeEventListener("touchend", handleTouchEnd);
       };
     }
   }, [currentSlideIndex, slides.length, showControls]);
 
   const nextSlide = () => {
     if (currentSlideIndex < slides.length - 1) {
-      setDirection('forward');
+      setDirection("forward");
       setCurrentSlideIndex(currentSlideIndex + 1);
       onSlideChange?.(currentSlideIndex + 1);
     } else {
@@ -129,7 +135,7 @@ export const SlidePlayer: React.FC<SlidePlayerProps> = ({
 
   const previousSlide = () => {
     if (currentSlideIndex > 0) {
-      setDirection('backward');
+      setDirection("backward");
       setCurrentSlideIndex(currentSlideIndex - 1);
       onSlideChange?.(currentSlideIndex - 1);
     }
@@ -137,14 +143,14 @@ export const SlidePlayer: React.FC<SlidePlayerProps> = ({
 
   const goToSlide = (index: number) => {
     if (index >= 0 && index < slides.length) {
-      setDirection(index > currentSlideIndex ? 'forward' : 'backward');
+      setDirection(index > currentSlideIndex ? "forward" : "backward");
       setCurrentSlideIndex(index);
       onSlideChange?.(index);
     }
   };
 
   const togglePlayPause = () => {
-    setIsPlaying(!isPlaying);
+    setIsPlaying((prev) => !prev);
   };
 
   if (slides.length === 0) {
@@ -158,13 +164,13 @@ export const SlidePlayer: React.FC<SlidePlayerProps> = ({
   const currentSlide = slides[currentSlideIndex];
 
   return (
-    <div className={`relative w-full h-full bg-black ${className}`}>
+    <div className={`relative w-full h-full bg-black-300 ${className}`}>
       {/* Slide Display */}
-      <div className="w-full h-full">
+      <div className="w-full h-full ">
         <AnimatedSlide
           slide={currentSlide}
           direction={direction}
-          className="w-full h-full"
+          className="w-full h-full "
         />
       </div>
 
