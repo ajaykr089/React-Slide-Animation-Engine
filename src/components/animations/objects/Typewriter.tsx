@@ -54,3 +54,4 @@ export const Typewriter: React.FC<TypewriterProps> = ({
     </span>
   );
 };
+
