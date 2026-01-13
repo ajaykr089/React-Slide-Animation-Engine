@@ -1,24 +1,29 @@
-'use client';
+"use client";
 
-import { Eye, EyeOff, Trash2, Plus } from 'lucide-react';
-import { Slide } from '@/types';
-import { useAnimationStore } from '@/store/animationStore';
+import { Eye, EyeOff, Trash2, Plus } from "lucide-react";
+import { Slide } from "@/types";
+import { useAnimationStore } from "@/store/animationStore";
 
 interface LayerPanelProps {
-  slide: Slide;
+  // slide: Slide;
   selectedSlideIndex: number;
 }
 
 export const LayerPanel: React.FC<LayerPanelProps> = ({
-  slide,
+  // slide,
   selectedSlideIndex,
 }) => {
   const { data, updateSlide } = useAnimationStore();
+  const slide = data.slides[selectedSlideIndex];
 
+  if (!slide) return null;
   const handleToggleObjectVisibility = (objectId: string, visible: boolean) => {
-    const updatedObjects = slide.objects.map(obj =>
+    const updatedObjects = slide.objects.map((obj) =>
       obj.id === objectId
-        ? { ...obj, style: { ...obj.style, display: visible ? 'block' : 'none' } }
+        ? {
+            ...obj,
+            style: { ...obj.style, display: visible ? "block" : "none" },
+          }
         : obj
     );
 
@@ -28,7 +33,7 @@ export const LayerPanel: React.FC<LayerPanelProps> = ({
   };
 
   const handleDeleteObject = (objectId: string) => {
-    const updatedObjects = slide.objects.filter(obj => obj.id !== objectId);
+    const updatedObjects = slide.objects.filter((obj) => obj.id !== objectId);
     updateSlide(slide.id, {
       objects: updatedObjects,
     });
@@ -38,13 +43,16 @@ export const LayerPanel: React.FC<LayerPanelProps> = ({
     const newObjectId = `obj-${Date.now()}`;
     const newObject = {
       id: newObjectId,
-      type: 'text' as const,
-      content: 'New Object',
-      position: { x: 100 + slide.objects.length * 20, y: 100 + slide.objects.length * 20 },
+      type: "text" as const,
+      content: "New Object",
+      position: {
+        x: 100 + slide.objects.length * 20,
+        y: 100 + slide.objects.length * 20,
+      },
       size: { width: 200, height: 50 },
       style: {
-        fontSize: '16px',
-        color: '#000000',
+        fontSize: "16px",
+        color: "#000000",
       },
       animations: [],
     };
@@ -61,8 +69,7 @@ export const LayerPanel: React.FC<LayerPanelProps> = ({
         <button
           onClick={handleAddObject}
           className="p-1 rounded hover:bg-gray-200 transition-colors"
-          title="Add new object"
-        >
+          title="Add new object">
           <Plus className="w-4 h-4" />
         </button>
       </div>
@@ -76,19 +83,19 @@ export const LayerPanel: React.FC<LayerPanelProps> = ({
 
         {/* Objects */}
         {slide.objects.map((obj, index) => {
-          const isVisible = obj.style?.display !== 'none';
+          const isVisible = obj.style?.display !== "none";
 
           return (
             <div
               key={obj.id}
-              className="flex items-center justify-between p-2 bg-gray-50 rounded hover:bg-gray-100 transition-colors"
-            >
+              className="flex items-center justify-between p-2 bg-gray-50 rounded hover:bg-gray-100 transition-colors overflow-y-scroll">
               <div className="flex items-center space-x-2 flex-1 min-w-0">
                 <button
-                  onClick={() => handleToggleObjectVisibility(obj.id, !isVisible)}
+                  onClick={() =>
+                    handleToggleObjectVisibility(obj.id, !isVisible)
+                  }
                   className="p-1 rounded hover:bg-gray-200 transition-colors"
-                  title={isVisible ? 'Hide object' : 'Show object'}
-                >
+                  title={isVisible ? "Hide object" : "Show object"}>
                   {isVisible ? (
                     <Eye className="w-3 h-3" />
                   ) : (
@@ -101,7 +108,8 @@ export const LayerPanel: React.FC<LayerPanelProps> = ({
                     {obj.id}
                   </div>
                   <div className="text-xs text-gray-500 truncate">
-                    {obj.type} • {obj.animations.length} animation{obj.animations.length !== 1 ? 's' : ''}
+                    {obj.type} • {obj.animations.length} animation
+                    {obj.animations.length !== 1 ? "s" : ""}
                   </div>
                 </div>
               </div>
@@ -109,8 +117,7 @@ export const LayerPanel: React.FC<LayerPanelProps> = ({
               <button
                 onClick={() => handleDeleteObject(obj.id)}
                 className="p-1 rounded hover:bg-red-100 hover:text-red-600 transition-colors"
-                title="Delete object"
-              >
+                title="Delete object">
                 <Trash2 className="w-3 h-3" />
               </button>
             </div>
@@ -123,8 +130,7 @@ export const LayerPanel: React.FC<LayerPanelProps> = ({
           <div className="text-sm">No objects in this slide</div>
           <button
             onClick={handleAddObject}
-            className="mt-2 text-xs text-blue-500 hover:text-blue-600 underline"
-          >
+            className="mt-2 text-xs text-blue-500 hover:text-blue-600 underline">
             Add your first object
           </button>
         </div>

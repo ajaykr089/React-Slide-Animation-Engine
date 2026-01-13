@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState, useRef, useCallback, useEffect } from 'react';
-import { useAnimationStore } from '@/store/animationStore';
-import { AnimationBar } from './AnimationBar';
-import { TimelineControls } from './TimelineControls';
-import { LayerPanel } from './LayerPanel';
-import { createSampleAnimationData } from '@/utils/exportImport';
+import { useState, useRef, useCallback, useEffect } from "react";
+import { useAnimationStore } from "@/store/animationStore";
+import { AnimationBar } from "./AnimationBar";
+import { TimelineControls } from "./TimelineControls";
+import { LayerPanel } from "./LayerPanel";
+import { createSampleAnimationData } from "@/utils/exportImport";
 
 export const TimelineEditor: React.FC = () => {
   const { data, importData } = useAnimationStore();
@@ -32,7 +32,7 @@ export const TimelineEditor: React.FC = () => {
   useEffect(() => {
     if (isPlaying) {
       playbackRef.current = setInterval(() => {
-        setCurrentTime(prevTime => {
+        setCurrentTime((prevTime) => {
           const nextTime = prevTime + 100; // Advance by 100ms
           if (nextTime >= totalDuration) {
             setIsPlaying(false);
@@ -55,9 +55,12 @@ export const TimelineEditor: React.FC = () => {
     };
   }, [isPlaying, totalDuration]);
 
-  const handleTimeUpdate = useCallback((time: number) => {
-    setCurrentTime(Math.max(0, Math.min(time, totalDuration)));
-  }, [totalDuration]);
+  const handleTimeUpdate = useCallback(
+    (time: number) => {
+      setCurrentTime(Math.max(0, Math.min(time, totalDuration)));
+    },
+    [totalDuration]
+  );
 
   const handleZoomChange = useCallback((newZoom: number) => {
     setZoom(Math.max(0.1, Math.min(5, newZoom)));
@@ -88,8 +91,7 @@ export const TimelineEditor: React.FC = () => {
           <select
             value={selectedSlideIndex}
             onChange={(e) => setSelectedSlideIndex(Number(e.target.value))}
-            className="px-3 py-1 border rounded text-sm"
-          >
+            className="px-3 py-1 border rounded text-sm">
             {slides.map((slide, index) => (
               <option key={slide.id} value={index}>
                 Slide {index + 1}: {slide.id}
@@ -109,11 +111,11 @@ export const TimelineEditor: React.FC = () => {
       </div>
 
       {/* Timeline Area */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden ">
         {/* Layer Panel */}
         <div className="w-64 border-r bg-gray-50">
           <LayerPanel
-            slide={selectedSlide}
+            // slide={selectedSlide}
             selectedSlideIndex={selectedSlideIndex}
           />
         </div>
@@ -123,20 +125,24 @@ export const TimelineEditor: React.FC = () => {
           <div
             ref={timelineRef}
             className="relative"
-            style={{ width: `${totalDuration * zoom}px`, minWidth: '100%' }}
-          >
+            style={{ width: `${totalDuration * zoom}px`, minWidth: "100%" }}>
             {/* Time ruler */}
             <div className="h-8 border-b bg-gray-100 flex items-end">
-              {Array.from({ length: Math.ceil(totalDuration / 1000) + 1 }, (_, i) => (
-                <div
-                  key={i}
-                  className="flex flex-col items-center"
-                  style={{ width: `${1000 * zoom}px`, marginLeft: i === 0 ? '0' : '0' }}
-                >
-                  <div className="text-xs text-gray-500 mb-1">{i}s</div>
-                  <div className="w-px h-4 bg-gray-300"></div>
-                </div>
-              ))}
+              {Array.from(
+                { length: Math.ceil(totalDuration / 1000) + 1 },
+                (_, i) => (
+                  <div
+                    key={i}
+                    className="flex flex-col items-center"
+                    style={{
+                      width: `${1000 * zoom}px`,
+                      marginLeft: i === 0 ? "0" : "0",
+                    }}>
+                    <div className="text-xs text-gray-500 mb-1">{i}s</div>
+                    <div className="w-px h-4 bg-gray-300"></div>
+                  </div>
+                )
+              )}
             </div>
 
             {/* Animation tracks */}
@@ -144,8 +150,7 @@ export const TimelineEditor: React.FC = () => {
               {selectedSlide.objects.map((obj, objectIndex) => (
                 <div
                   key={obj.id}
-                  className="h-16 border-b border-gray-200 relative"
-                >
+                  className="h-16 border-b border-gray-200 relative">
                   {/* Track label */}
                   <div className="absolute left-0 top-0 w-32 h-full flex items-center px-2 bg-gray-50 border-r text-sm text-gray-700">
                     {obj.type}: {obj.id}
@@ -173,8 +178,7 @@ export const TimelineEditor: React.FC = () => {
             {/* Playhead */}
             <div
               className="absolute top-0 bottom-0 w-0.5 bg-red-500 pointer-events-none z-10"
-              style={{ left: `${currentTime * zoom}px` }}
-            >
+              style={{ left: `${currentTime * zoom}px` }}>
               <div className="absolute -top-1 -left-1 w-3 h-3 bg-red-500 rounded-full"></div>
             </div>
           </div>
