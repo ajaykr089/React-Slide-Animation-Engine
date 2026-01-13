@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { AnimationConfig } from '@/types';
-import { easingToMotion } from '@/utils/easing';
+import { motion } from "framer-motion";
+import { AnimationConfig } from "@/types";
+import { easingToMotion } from "@/utils/easing";
 
 interface SwingProps {
   children: React.ReactNode;
@@ -43,16 +43,13 @@ export const Swing: React.FC<SwingProps> = ({
         delay: config.delay / 1000,
         ease: easingToMotion(config.easing),
         repeat: config.repeat || 0,
-        repeatType: config.direction === 'alternate' ? 'reverse' : 'loop',
-        times: [
-          0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56, 0.64, 0.72, 0.8, 1,
-        ],
+        repeatType: config.direction === "alternate" ? "reverse" : "loop",
+        times: [0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56, 0.64, 0.72, 0.8, 1],
       }}
       style={{
         ...style,
-        transformOrigin: 'top center',
-      }}
-    >
+        transformOrigin: "top center",
+      }}>
       {children}
     </motion.div>
   );
